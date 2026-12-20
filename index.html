@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a211f"><meta name="apple-mobile-web-app-capable" content="yes"><title>一念神魔 · 首章 · 六境劫 | 掌中山海 · 0.7.0b M3.2</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#030710;overflow:hidden}canvas{width:min(100vw,177.77778vh);aspect-ratio:16/9;touch-action:none}
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a211f"><meta name="apple-mobile-web-app-capable" content="yes"><title>一念神魔 · 首章 · 六境劫 | 掌中山海 · M4 · 青云争渡</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#030710;overflow:hidden}canvas{width:min(100vw,177.77778vh);aspect-ratio:16/9;touch-action:none}
 :root{color-scheme:dark;--g:#f3d296;--j:#acd9c7;--t:max(6px,env(safe-area-inset-top));--b:max(6px,env(safe-area-inset-bottom));--l:max(8px,env(safe-area-inset-left));--r:max(8px,env(safe-area-inset-right))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#061919;color:#fff1d3;font-family:"Songti SC","STSong","KaiTi",serif}
@@ -88,7 +88,16 @@ body.inFight{background:radial-gradient(ellipse at 0 25%,#132e29,#051515 55%)}
 #task{display:none}body.inFight>canvas{top:calc(var(--t) + 114px)}
 #pad{top:calc(var(--t) + 118px + min(56.25vw,48.375dvh))}
 }
-@media(orientation:portrait) and (max-height:640px){#dial{display:none}}.card canvas{mix-blend-mode:screen;mask-image:none;-webkit-mask-image:none}.card canvas[data-icon]{object-fit:contain}.card b{line-height:1.3}.card em{z-index:1}@media(orientation:portrait){.card em{top:3px;left:4px}}</style><div role="status" id="live" style="position:absolute;clip-path:inset(100%)"></div><div id="boot" role="status" style="position:absolute;text-align:center;color:#ffdf9a;font:clamp(18px,2.5vw,36px) KaiTi,serif;letter-spacing:.13em">
+@media(orientation:portrait) and (max-height:640px){#dial{display:none}}.card canvas{mix-blend-mode:screen;mask-image:none;-webkit-mask-image:none}.card canvas[data-icon]{object-fit:contain}.card b{line-height:1.3}.card em{z-index:1}@media(orientation:portrait){.card em{top:3px;left:4px}}#screen button:focus-visible{outline:3px solid #fff1b9;outline-offset:2px}
+.trade .versus{display:flex;gap:12px;justify-content:center}
+.trade .card{display:flex;gap:7px;justify-content:center;padding:18px 10px;text-align:center;max-width:370px;--tone:#a5dcca}
+.trade .card:first-child{--tone:#ebad94}
+.trade .card b,.trade .card small{color:var(--tone)}
+.trade .card span,.trade .card small{font-size:14px}
+.trade .row{width:min(100%,570px);margin:auto}
+@media(orientation:portrait){.trade .versus{flex-direction:column}.trade .card{max-width:none;padding:12px}.swapping .card canvas{height:60px}.swapping .card{padding:8px}.swapping{padding:0;gap:6px}.swapping p{font-size:13px}.swapping .card b{font-size:16px}}
+@media(max-height:390px) and (orientation:landscape){.trade .card{padding:8px;gap:4px}.swapping .card canvas{height:13vh}.swapping .card b{font-size:16px}}
+</style><div role="status" id="live" style="position:absolute;clip-path:inset(100%)"></div><div id="boot" role="status" style="position:absolute;text-align:center;color:#ffdf9a;font:clamp(18px,2.5vw,36px) KaiTi,serif;letter-spacing:.13em">
 <span>灵气汇聚中</span>
 <button hidden style="font:inherit;color:inherit;background:#15302e;border:1px solid;padding:.25em .6em" onclick="location.reload()">重新加载</button>
 </div><canvas tabindex="0" aria-label="一念神魔，拖动移动，点右上角暂停" width="1280" height="720"></canvas><script>const webAssets={"skills.webp":"art/skills-m3.webp","boss.png":"art/boss-02dca636d.webp","caster.png":"art/caster-813c28268.webp","charger.png":"art/charger-ca2bcfb09.webp","judge.png":"art/judge-7370fcf5e.webp","mantles.png":"art/mantles-94696c933.webp","relics.png":"art/relics-7298e9e49.webp","title.webp":"art/cover-m1.webp","wolf.png":"art/wolf-4aa56123a.webp","assets/break1.png":"art/assets-break1-abb411a33.webp","assets/break2.png":"art/assets-break2-0b4a23741.webp","assets/break3.png":"art/assets-break3-24b271423.webp","fauna/fauna.png":"art/fauna-fauna-08d245ae2.webp","field/coast0.webp":"art/field-coast0-1bfa7b475.webp","field/coast1.webp":"art/field-coast1-9c8dfc56b.webp","field/coast2.webp":"art/field-coast2-f2918c6d8.webp","field/coast3.webp":"art/field-coast3-b0c425109.webp","field/coast4.webp":"art/field-coast4-667a218f4.webp","field/coast5.webp":"art/field-coast5-2451e1e5a.webp","field/den.webp":"art/field-den-16d341518.webp","jindan/attack.png":"art/jindan-attack-c9f5a82c6.webp","jindan/hurt.png":"art/jindan-hurt-f29810de2.webp","jindan/idle.png":"art/jindan-idle-dc06cf2a8.webp","jindan/run.png":"art/jindan-run-7d8e390ce.webp","props/art.png":"art/props-art-82708510d.webp","props/wolf.png":"art/props-wolf-672abf7da.webp","qi/attack.png":"art/qi-attack-a60827812.webp","qi/hurt.png":"art/qi-hurt-4a311dd81.webp","qi/idle.png":"art/qi-idle-214029b55.webp","qi/run.png":"art/qi-run-cb9611bad.webp","yuanying/attack.png":"art/yuanying-attack-d9f19d032.webp","yuanying/hurt.png":"art/yuanying-hurt-b9fd362ae.webp","yuanying/idle.png":"art/yuanying-idle-d7a697cd6.webp","yuanying/run.png":"art/yuanying-run-68f158606.webp","zhuji/attack.png":"art/zhuji-attack-bd2643d02.webp","zhuji/hurt.png":"art/zhuji-hurt-177a237f8.webp","zhuji/idle.png":"art/zhuji-idle-c6130194c.webp","zhuji/run.png":"art/zhuji-run-8f757c548.webp"};
@@ -514,8 +523,8 @@ function world(path,snapshot){
  if([2,4,5].includes(a.i)){p.realm=++a.stage;syncSeal(a);p.max+=25;p.hp=p.max;a.mode='break';a.wait=3.5;sound('breakthrough')}
  }
  a.z=a.areas[Island.zone(p.x,p.y)];a.boss=a.en.find(e=>e.boss)
- a.context=()=>({p,t:a.t,state:a.state,enemies:a.en.filter(e=>!e.inbound&&!e.ritualGuard),hit,heal,sound})
- if(!snapshot)start66(a);else limitDraftM3(a)
+ a.context=()=>({p,t:a.t,state:a.state,enemies:a.en.filter(e=>!e.inbound&&!e.ritualGuard).concat(a.ferry?.phase==="fight"?[a.ferry.pair[1-a.ferry.side]]:[]),hit,heal,sound})
+ if(!snapshot){start66(a);a.ferry=ferryStart(a)}else limitDraftM3(a)
  a.step=(dt,x,y)=>{
  if(a.offer)return
  if(a.mode==='break'){if((a.wait-=dt)<=0){a.mode="play";offer66(a);a.guard=max(a.guard,a.t+2);msg("破境护体 · 前往"+zones[a.i])};return}
@@ -619,7 +628,7 @@ function world(path,snapshot){
    if(!e.spent&&dist(e,p)<e.r+13)hurt(12)
  }else if(e.hp>0)enemyTurn(e,p,i,t,dt,range,chase,hurt,sound,(p.x-px)/dt,(p.y-py)/dt)
  }
- a.en=a.en.filter(e=>!e.spent)
+ a.en=a.en.filter(e=>!e.spent);ferryTick(a,dt,hit,hurt,heal,msg,sound)
  if(p.hp<=0){if(a.revives){a.revives--;if(a.boss)a.boss.fracture=0;p.hp=p.max;a.guard=t+6;msg('护命玉碎 · 六秒无伤')}else{a.mode='lost';return}}
  DemoCombat.update(a.context(),dt)
  a.shot=a.state.shot;a.attack=a.state.attack
@@ -776,7 +785,7 @@ function start66(a){
  for(const q of a.areas){
   for(const kind of ['book','deep','box']){
    let o=null
-   const blocked=v=>Island.zone(v.x,v.y)!==q.i||dist(v,a.p)<220||a.areas.some(r=>dist(v,Island.site(r,2))<148||dist(v,r)<210)||lotuses.some(r=>dist(v,r)<125)||a.loot.some(l=>dist(l,v)<210)||!Island.clear(v,at(v,26))||!Island.clear(v,at(v,-26))||forkPoints68.some(r=>dist(v,r)<128)
+   const blocked=v=>Island.zone(v.x,v.y)!==q.i||dist(v,a.p)<220||[865,1215].some(x=>dist(v,{x,y:1880})<140)||a.areas.some(r=>dist(v,Island.site(r,2))<148||dist(v,r)<210)||lotuses.some(r=>dist(v,r)<125)||a.loot.some(l=>dist(l,v)<210)||!Island.clear(v,at(v,26))||!Island.clear(v,at(v,-26))||forkPoints68.some(r=>dist(v,r)<128)
    for(let k=0;k<400;k++){
     const angle=draw66(a,6283)/1000,r=260+draw66(a,515)
     const v=at(q,Math.round(r*cos(angle)),Math.round(r*sin(angle)))
@@ -904,7 +913,8 @@ function choose66(a,j){
  a.notices.push({title,detail,start:a.t,end:a.t+1.6,method:true})
  keep67(a,o,id);delete a.offer;a.changes++;offer66(a)
  // Only on returning to live attacks. Never reduce a longer protection window.
- if(!a.offer&&o.type!=='start'&&a.en.some(e=>e.hp>0&&(e.bolts?.length||e.strike&&e.strike.fire+e.strike.duration>=a.t)))
+ const rival=a.ferry?.phase==='fight'?a.ferry.pair[1-a.ferry.side]:null;
+ if(!a.offer&&o.type!=='start'&&(rival?.hp>0&&rival.aim?.fire>=a.t||a.en.some(e=>e.hp>0&&(e.bolts?.length||e.strike&&e.strike.fire+e.strike.duration>=a.t))))
    a.guard=max(a.guard,a.t+.55)
  return true
 }
@@ -1123,6 +1133,95 @@ function display67(o,arts,st,p){
    o.type==='level'?(o.choices.some(c=>arts.includes(c.id))?'同名强化':'新学入门')+' · 换技从入门开始'+(o.choices.some(c=>c.origin)?'　留传仅本次可选':full?'　探索残卷、古印可留传新技':''):
    '未学的最高品阶功法留一门，满槽升级时依次再现一次'
  return {cards,sub:sub+(swap||o.type==='start'?'':'　功法 '+arts.length+'/4 · 法宝 '+bag66(p).length+'/3'),skip}
+}
+
+
+
+
+const ferryNames=['沈青萝','裴照']
+function ferryStart(a){
+ const pair=[865,1215].map((x,j)=>({id:++a.serial,x,y:1880,hp:180,max:180,r:21,face:j?-1:1,next:1+j*1.2}))
+ return {pair,side:-1,near:-1,hold:0,phase:'duel',since:0}
+}
+function ferryHint(a){
+ const f=a.ferry
+ if(!f)return ''
+ if(f.returned&&a.t-f.since<3)return f.side?'断桥飞剑 · 裴照赶来助战':'渡船回礼 · 回春散恢复 38 气血';if(f.phase==='duel'&&dist(a.p,{x:1040,y:1880})<545)return f.near<0?'靠近停留助阵 · 青萝疗伤，裴照出剑，也可绕行':'助'+ferryNames[f.near]+' · 离开取消'
+ if(f.phase==='fight')return '击退'+ferryNames[1-f.side]+' · 横移躲开剑路'
+ if(a.t-f.since<5&&f.phase==='ally')return f.side?'裴照同行 · 飞剑追敌':'沈青萝同行 · 受伤时施针'
+ return ''
+}
+function ferryStory(a){
+ const f=a.ferry
+ if(!f)return ''
+ if(f.phase==='duel')return '青云渡争舟 · 留船救人，或断渡阻妖'
+ if(f.phase==='alone')return '独行 · 渡口的争执声渐远'
+ if(f.phase==='fight')return '与'+ferryNames[f.side]+'并肩争渡'
+ if(a.i<2)return f.side?'裴照斩断浮桥，约你同猎狼王':'沈青萝送村民登舟，与你同猎狼王'
+ if(f.returned)return f.side?'渡记 · 断桥一别，裴照的飞剑仍赶来助战。':'渡记 · 船上获救的药农送来回春散，救你于危难。';return f.side?'渡记 · 裴照守住断桥，山民连夜翻岭。':'渡记 · 沈青萝护送渡船，最后一户也已上岸。'
+}
+function ferryTick(a,dt,hit,hurt,heal,msg,sound){
+ const f=a.ferry
+ if(!f||f.phase==='alone')return
+ if(f.phase==='end'){
+   if(f.returned||a.i<3||!a.boss||a.boss.inbound||a.boss.hp<=0)return
+   if(!f.side&&a.p.hp>a.p.max*.56)return
+   if(f.side&&a.boss.hp>a.boss.max*.62)return
+   f.returned=true;f.since=a.t;a.changes++
+   if(f.side){hit(a.boss,a.boss.max*.06);msg('断桥飞剑 · 裴照替你破敌');sound('hit')}
+   else {heal(38);msg('渡船所赠 · 回春散恢复 38 气血');sound('pickup')}
+   return
+ }
+ const {p,t}=a,b=f.pair
+ function change(mode,text){f.phase=mode;f.since=t;a.changes++;msg(text);for(const n of b){delete n.aim;delete n.fx}}
+ function beam(n,o,color){n.face=Math.sign(o.x-n.x)||n.face;n.fx={x:o.x,y:o.y,end:t+.34,color}}
+ if(f.phase==='duel'){
+   if(a.i||t>=23&&f.hold===0||dist(p,{x:1040,y:1880})>670){change('alone','渡口的争执声渐远');return}
+   const j=b.findIndex(n=>dist(p,n)<86)
+   f.hold=j>=0&&j===f.near?f.hold+dt:0;f.near=j
+   for(let k=0;k<2;k++){
+     const n=b[k],o=b[1-k]
+     if(t>=n.next){beam(n,o,k);o.hp-=8;o.flash=t+.1;n.next=t+2.65;sound('hit')}
+   }
+   if(f.hold>=1.05){
+     f.side=j;change('fight',ferryNames[1-j]+'：那便接我一招！')
+     b[1-j].next=t+.4;b[j].next=t+1.3;sound('warning')
+   }
+   return
+ }
+ const n=b[f.side],r=b[1-f.side]
+ if(f.phase==='fight'){
+   if(r.hp<=0){
+     change('ally',f.side?'裴照：桥已断，我随你去斩狼王。':'沈青萝：船开了。你的伤交给我。')
+     n.next=t+.3;heal(12);sound('pickup');return
+   }
+   if(a.i||dist(p,r)>660){change('alone','你退离渡口，二人各自离去');return}
+   if(r.aim&&t>=r.aim.fire){
+     const o=r.aim,dx=o.x-r.x,dy=o.y-r.y,k=((p.x-r.x)*dx+(p.y-r.y)*dy)/(dx*dx+dy*dy||1)
+     if(k>=0&&k<=1&&hypot(p.x-r.x-k*dx,p.y-r.y-k*dy)<=32)hurt(17)
+     beam(r,o,2);delete r.aim
+   }
+   if(t>=r.next){
+     const v=atan2(p.y-r.y,p.x-r.x)
+     r.aim={x:r.x+cos(v)*590,y:r.y+sin(v)*590,fire:t+1.05};r.face=Math.sign(cos(v))||1;r.next=t+2.8;sound('warning')
+   }
+   if(t>=n.next){beam(n,r,f.side);hit(r,19);n.next=t+1.7}
+   return
+ }
+ if(a.i>=2){change('end',f.side?'裴照折返断桥，接应山民':'沈青萝回渡口照看伤员');return}
+ if(dist(n,p)>115)n.run=true
+ if(dist(n,p)<72)n.run=false
+ if(n.run){
+   const q=Island.route(n,p,'hunt'),k=min(1,dt*min(420,230+dist(n,p)*.48)/(dist(n,q)||1))
+   if(abs(q.x-n.x)>4)n.face=Math.sign(q.x-n.x)
+   Island.move(n,(q.x-n.x)*k,(q.y-n.y)*k)
+ }
+ if(t<n.next||dist(n,p)>460)return
+ if(!f.side&&p.hp<p.max-9&&t>=(n.cure||0)){
+    beam(n,p,0);heal(12);sound('pickup');n.cure=t+7;n.next=t+1;return
+ }
+ const foe=a.en.filter(e=>e.hp>0&&!e.ritualGuard&&!e.inbound&&dist(e,n)<410&&Island.clear(n,e)).sort((x,y)=>dist(n,x)-dist(n,y))[0]
+ if(foe){beam(n,foe,f.side);hit(foe,f.side?36:12);n.next=t+(f.side?1.2:2)}
 }
 
 
@@ -1605,6 +1704,12 @@ function validRun(a){
  if(!point(p)||Island.zone(p.x,p.y)<0||!int(p.path,-1,7)||a.form!==p.path||
     p.realm!==a.stage||p.max!==150+25*a.stage||!num(p.hp,Number.MIN_VALUE,p.max)||
     !int(p.level,1,100000)||![-1,1].includes(p.face)||!flags(p,'run'))return false
+  if(a.ferry!==undefined){
+   const f=a.ferry
+   if(!obj(f)||!flags(f,'returned')||!['alone','duel','fight','ally','end'].includes(f.phase)||!int(f.side,['fight','ally','end'].includes(f.phase)?0:-1,1)||!int(f.near,-1,1)||!num(f.hold,0,1.2)||!num(f.since,0,a.t)||!list(f.pair,2,(n,i)=>point(n)&&int(n.id,i+1,i+1)&&num(n.hp,-100000,180)&&n.max===180&&[-1,1].includes(n.face)&&num(n.next,0,a.t+4)&&(!n.aim||point(n.aim)&&num(n.aim.fire,a.t,a.t+1.1))&&(!n.fx||point(n.fx)&&int(n.fx.color,0,2)&&num(n.fx.end,0,a.t+.35)))||f.pair.length!==2)return false
+ }
+
+
  const base=world(p.path).areas
  if(!list(a.areas,6,(q,i)=>{
    const end=[3,3,2,2,3,3][i]
@@ -2989,9 +3094,9 @@ function paint(){
  let {p,t,z}=g,{X,Y}=camera(p)
  c.save();c.translate(640-X,360-Y)
  c.save();YNField.draw(c,g,X,Y,fast);c.restore();for(let q of g.areas)land(q)
- drawSites();deathInk()
+ ferryBoat();drawSites();deathInk()
  if(g.stage===3&&p.path>=0)manifestation66(p,Y,t)
- YNField.warn(c,g)
+ drawFerry();YNField.warn(c,g)
  for(let a of g.drops)ring(a.x,a.y,5,jade,2,white)
  for(let e of g.en){
  let h=e.boss?212:e.elite?119:77
@@ -3154,6 +3259,81 @@ function loop(now){
 requestAnimationFrame(loop)
 
 
+
+function drawFerry(){
+ const f=g.ferry,t=g.t
+ if(f?.returned&&t-f.since<.42&&g.boss){
+   const o=f.side?g.boss:g.p
+   c.save();c.globalAlpha=1-(t-f.since)/.42
+   if(f.side){line(o.x+205,o.y-425,o.x,o.y-46,gold,11);line(o.x+205,o.y-425,o.x,o.y-46,white,4)}
+   ring(o.x,o.y-46,26+145*(t-f.since),f.side?gold:jade,4);c.restore()
+ }
+ if(!f||['end','alone'].includes(f.phase))return
+ const duel=f.phase==='duel'
+ c.save()
+ f.pair.forEach((n,j)=>{
+   if(f.phase==='ally'&&j!==f.side)return
+   const {x,y,aim,fx}=n,ally=f.side===j,col=!duel&&!ally?'#ffa388':j?'#ffda8b':'#8ffad7'
+   if(duel){
+     ring(x,y,86,col+'ac',2,col+'13')
+     if(f.near===j){
+       c.beginPath();c.arc(x,y,86,-PI/2,2*PI*f.hold/1.05-PI/2);c.strokeStyle=white;c.lineWidth=6;c.stroke()
+     }
+   }
+   if(aim){
+     c.save();c.translate(x,y);c.rotate(atan2(aim.y-y,aim.x-x))
+     rect(0,-32,590,64,'#aa25204d')
+     for(const h of [-32,32]){line(0,h,590,h,'#58191c',7);line(0,h,590,h,'#ff9274',3)}
+     for(let i=0;i<5;i++){const u=i*108+80-48*(aim.fire-t);for(const s of [-1,1])line(u-14,s*15,u,0,'#fff1cf',4)}
+     c.restore()
+   }
+   groundShadow(x,y,27)
+   const casting=fx&&fx.end>t
+   const action=casting||aim?'attack':n.run?'run':'idle'
+   c.save();c.globalAlpha=n.flash>t?.62:1
+   c.filter=j?'sepia(.95) saturate(2.5)':'hue-rotate(-114deg) saturate(1.8)';sprite(ward[j+1]+'/'+action,casting?min(7,3+floor((.34+t-fx.end)*14)):aim?2:floor(t*(n.run?13:8))%8,x,y+10,j?110:94,n.face);c.restore()
+   if(casting){
+     c.save();c.globalAlpha=clip((fx.end-t)*4,0,1)
+     const color=['#64ffcb','#ffcf65','#ff7658'][fx.color],u=x+n.face*18,v=y-43
+     c.translate(u,v);c.rotate(atan2(fx.y-25-v,fx.x-u))
+     const len=hypot(fx.x-u,fx.y-25-v)
+     c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(len*.5,-19,len,0);c.quadraticCurveTo(len*.5,0,0,0);c.fillStyle=color;c.fill()
+     line(0,0,len,0,white,2);ring(len,0,20*(1.34+t-fx.end),color,3);c.restore()
+   }
+   const label=duel?(j?'裴照 · 断桥阻妖':'沈青萝 · 留船救人'):ferryNames[j]+(ally?' · 同行':' · 对手')
+   const w=duel?208:164
+   rect(x-w/2,y-123,w,31,'#132225df');txt(label,x,y-107,22,col)
+   if(duel||!ally)rect(x-w/2,y-92,w*max(0,n.hp/180),3,col)
+ })
+ c.restore()
+}
+function ferryBoat(){
+ if(g.i>1||dist(g.p,{x:665,y:1940})>850)return
+ const f=g.ferry
+ if(!f)return
+ c.save();c.translate(657,1945)
+ const left=f.side===0&&f.phase==='ally'
+ const broken=f.side===1&&f.phase==='ally'
+ for(let i=0;i<11;i++){
+   if(broken&&i>2&&i<7)continue
+   const x=i*11-26,y=sin(i*7)*2
+   rect(x,y,10,37,'#443327');rect(x,y,9,33,i%3?'#927151':'#b99a6e')
+   line(x+2,y+2,x+2,y+26,'#dfc190',1)
+ }
+ for(const i of [0,7])for(const y of [0,33])ring(i*11-24,y,5,'#322e22',2,'#c9ac7d')
+ c.translate(-28+sin(g.t*2)*2,-54-(left?min(900,(g.t-f.since)*60):0));c.rotate(.16)
+ function path(d,fill,stroke){const o=new Path2D(d);c.fillStyle=fill;c.fill(o);c.lineWidth=2;c.strokeStyle=stroke;c.stroke(o)}
+ path('M0 -76 Q46 -16 0 70 Q-46 -10 0 -76','#553d2e','#201e1b')
+ path('M0 -65 Q33 -12 0 58 Q-33 -8 0 -65','#95724b','#ebce91')
+ for(let i=-38;i<=40;i+=12)line(-11,i,11,i,'#433424',3)
+ path('M-22 22 L-22 -19 Q0 -45 22 -19 L22 22 Q0 -2 -22 22','#d6b478','#3e3128')
+ for(let i=-16;i<20;i+=6)line(i,-30+abs(i)*.45,i,6+abs(i)*.45,'#a67c50',1.5)
+ line(-29,45,12,-20,'#382d25',4);line(-8,-46,-8,-85,'#442b1b',3)
+ ring(-8,-77,7,gold,2,'#c74926')
+ c.restore()
+}
+
+
 </script><script>
 ﻿// Load as a classic script after game.js.
 {
@@ -3235,22 +3415,64 @@ function resume(){ctx?.resume();pause()}
 function menu(){
  if(subpage){
  const help=subpage==='guide'
- let d=block('box',help?'<h2>山行手记</h2><div class="stats">手指按住空白处，向任意方向拖动。<br>松开停步，遇敌自动出招。<br>斩妖升级，点选同名功法提升进境。<br>学满四门后，可以遗忘旧招换新招。<br>点右上角暂停，保存这一局。</div>':'<h2>重新出发</h2><p>开始新一局会覆盖上次未完成的修行。</p>')
+ let d=block('box',help?'<h2>山行手记</h2><div class="stats">手指按住空白处，向任意方向拖动。<br>松开停步，遇敌自动出招。<br>渡口靠近一人停留一息助阵，或自行离开。<br>斩妖升级，点选同名功法提升进境。<br>学满四门后，可以遗忘旧招换新招。<br>点右上角暂停，保存这一局。</div>':'<h2>重新出发</h2><p>开始新一局会覆盖上次未完成的修行。</p>')
  d.append(row(btn('返回山门',()=>subpage=''),btn(help?'知道了':'覆盖并开始',()=>{subpage='';if(!help)begin()},true)));return
  }
  const run=record.run
- let d=block('home','<div class="eyebrow">◆　首章 · 六境劫　◆</div><h1>一念神魔</h1><p>拖动走位　·　自动出招</p>')
+ let d=block('home','<div class="eyebrow">◆　首章 · 六境劫　◆</div><h1>一念神魔</h1><p>狼王驱妖下山，渡口只剩最后一条船</p>')
  d.append(btn(run?'续战 · '+zones[run.i]+' '+clockText(run.t):'踏入仙途',()=>begin(null,run||undefined),true),btn(run?'重新出发':'山行手记',()=>subpage=run?'new':'guide'),row(sound(),resolution()))
  if(storageError||slot.bad){const w=document.createElement('small');w.textContent=storageError?'本次进度可能无法保存':'旧档异常，将尝试备份';d.append(w)}
 }
+let trade=null
+function compareArts(o,idx){
+ const p=g.p,arts=arts66(p),old=arts[idx],fresh=o.choices[o.swap],id=fresh.id,cat=DemoCombat.catalog
+ const after=arts.filter(k=>k!==old).concat(id)
+ const before=DemoCombat.skill(g.state,old),next=DemoCombat.skill({quality:{[id]:fresh.grade}},id)
+ const d=block('box trade','<h2>易法换招</h2><p>旧招的进境将清零，法宝仍会保留</p><div class="versus"></div>')
+ const changes=(k,other)=>bag66(p).filter(v=>linked67(cat[v],[k])).map(v=>cat[v].name+(linked67(cat[v],other)?' · 仍有联动':k===old?' · 专效暂停':' · 激活专效')).join('，')
+ for(const [k,m,label,detail,extra] of [
+ [old,before,'忘记',actualTraitM3(old,p,before.rank,before.trait),changes(old,after)],
+ [id,next,'学会',cardTextM3(id,p),changes(id,arts)]]){
+   const part=document.createElement('article')
+   part.className='card';part.dataset.rank=grades66.indexOf(m.grade)
+   const stamp=el('screen').querySelector('.versus')
+   for(const [tag,value] of [['b',label+' · '+cat[k].name],['span',m.title+'　招式倍率 '+Math.round(m.mult*100)+'%'],['span',detail],['small',extra]]){
+    if(!value)continue
+    const node=document.createElement(tag);node.textContent=value;part.append(node)
+   }
+   stamp.append(part)
+ }
+ const back=btn('返回挑选',()=>trade=null)
+ const accept=btn('确认换招',()=>{if(!paused&&g.offer===o&&arts66(g.p)[idx]===old&&o.choices[o.swap]?.id===id){trade=null;decide66(idx)}},true)
+ d.append(row(back,accept))
+ d.setAttribute('role','dialog');d.setAttribute('aria-label','确认换招')
+ back.focus({preventScroll:true});lock=Math.max(lock,performance.now()+280)
+}
+window.addEventListener('keydown',e=>{
+ if(!g?.offer||paused||panel.hidden)return
+ const all=Array.from(panel.querySelectorAll('button')),k=e.code
+ if(!all.length)return
+ const i=all.indexOf(document.activeElement)
+ if(k==='Tab'){e.stopImmediatePropagation();return}
+ if(!['Enter','NumpadEnter','Space','KeyX','Escape','ArrowDown','ArrowRight','ArrowLeft','ArrowUp','KeyA','KeyD','KeyW','KeyS'].includes(k))return
+ e.stopImmediatePropagation();e.preventDefault();if(e.repeat)return
+ if(k==='Escape'||k==='KeyX'){
+   if(trade){trade=null;refresh()}
+   else if(g.offer.swap!==undefined||k==='KeyX'&&g.offer.type!=='start')decide66(-1)
+   else if(k==='Escape'){pause();refresh()}
+ }else if(['Enter','NumpadEnter','Space'].includes(k)){if(i>=0)all[i].click();else all[0].focus()}
+ else all[i<0?0:(i+all.length+(['ArrowDown','ArrowRight','KeyD','KeyS'].includes(k)?1:-1))%all.length].focus()
+},true)
 function cards(){
  const o=g.offer,swap=o.swap!==undefined,{cards:list,sub,skip}=display67(o,arts66(g.p),g.state,g.p)
- const title=swap?'取舍':({start:'初逢仙缘',level:levels[g.stage]+' · 第'+g.p.level+'层',book:'参悟残卷',deep:'传承归主'})[o.type]
- const d=block('box','<h2>'+title+'</h2><p></p>');d.querySelector('p').textContent=sub
+ if(swap&&trade?.offer===o)return compareArts(o,trade.idx)
+ trade=null
+ const title=swap?'选一门旧招作比较':({start:'青云渡 · 选一门护身术',level:levels[g.stage]+' · 第'+g.p.level+'层',book:'参悟残卷',deep:'传承归主'})[o.type]
+ const d=block('box','<h2>'+title+'</h2><p></p>');d.querySelector('p').textContent=swap?sub.split('　')[0]+'　确认后才会遗忘':sub;d.classList.toggle('swapping',swap)
  const r=document.createElement('div');r.className='cards';d.append(r)
  
  list.forEach((a,i)=>{
- const b=btn('',()=>{if(g.offer===o&&!paused)decide66(i)});b.className='card';b.dataset.rank=grades66.indexOf(a.grade)
+ const b=btn('',()=>{if(g.offer===o&&!paused){if(swap)trade={offer:o,idx:i};else decide66(i)}});b.className='card';b.dataset.rank=grades66.indexOf(a.grade)
  b.style.setProperty('--tone',({'天':'#ffcf72','地':'#adceff','玄':'#92dfc6'})[a.grade[0]]||'#d9bc94')
  const pic=document.createElement('canvas');pic.width=pic.height=180
 ﻿ const brush3=pic.getContext('2d')
@@ -3276,7 +3498,7 @@ function result(){
  const p=g.p
  const d=block('box','<h2>'+(paused?'暂歇':g.mode==='won'?'六境已定':'道消身陨')+'</h2><p>'+levels[g.stage]+' '+p.level+'层　'+clockText(g.t)+'　斩妖 '+g.kills+'　破阵 '+g.i+'/6</p><div class="stats"></div>')
  const stuff=DemoCombat.build(p).map(a=>a.name+(a.id!=null&&!a.item?' · '+DemoCombat.skill(g.state,a.id).title+(g.state.sealedM3?.[a.id]?'（破境后解封）':''):''))
- d.querySelector('.stats').textContent=stuff.join('　 /　 ')
+ d.querySelector('.stats').textContent=[ferryStory(g),...stuff].filter(Boolean).join('　 /　 ')
  if(paused){
  let note=document.createElement('small');note.textContent=storageError?'保存失败，请勿关闭页面':'已保存 · 从原浏览器和原路径续战';d.append(note,row(sound(),resolution()))
  }
@@ -3300,8 +3522,8 @@ window.touchScene=function(){
  if(mode==='play'){
  const q=g.areas[g.i],boss=g.boss,goalText=objective(q)
  write('area','◆ '+zones[g.i]+' · '+(g.i+1)+'/6')
- write('mission',goalText.trim().replace(/\s{2,}/g,' · '))
- write('guide',boss?'闪避重击，寻找反击时机':q.open?'清除妖群，击破阵眼':quests[g.i])
+ write('mission',g.ferry?.phase==='duel'&&ferryHint(g)?'争渡 · 助谁由你':goalText.trim().replace(/\s{2,}/g,' · '))
+ write('guide',ferryHint(g)||(boss?'闪避重击，寻找反击时机':q.open?'清除妖群，击破阵眼':quests[g.i]))
  const f=boss?boss.hp/boss.max:q.open?g.left/(waves[g.i][g.wave]||1):q.n/[3,6,2,2,3,6][g.i]
  el('progress').firstChild.style.width=clip(f||0,0,1)*100+'%'
 }
@@ -3313,7 +3535,7 @@ if(mode==='play'&&innerHeight>innerWidth){
    const info=DemoCombat.build(g.p).map(a=>a.name).join(' · ')
    write('loadout',info+'\n修为 '+g.xp+'/'+need(g.p)+'　护命 ×'+g.revives+'　'+clockText(g.t))
    const up=g.growth?.[0],cue=g.boss?.strike&&g.t<g.boss.strike.fire?(g.i===3?'穿过魂火间隙':'冲锋锁向 · 侧移避开'):up&&g.t>=up.start&&g.t<up.end?up.title+' · '+up.detail:g.t<g.until&&g.msg?g.msg:g.i===5?'踏金印增伤 · 踏青印护体':'按住拖动 · 自动出招'
-   write('hint',g.boss?.fracture?'破防 '+g.boss.fracture+' 层 · 闪避清层　'+(g.boss.strike&&g.t<g.boss.strike.fire?cue:'下次受击 +'+18*g.boss.fracture):cue)
+   write('hint',ferryHint(g)|| (g.boss?.fracture?'破防 '+g.boss.fracture+' 层 · 闪避清层　'+(g.boss.strike&&g.t<g.boss.strike.fire?cue:'下次受击 +'+18*g.boss.fracture):cue))
   }
  }
  return !panel.hidden
