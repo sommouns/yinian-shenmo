@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a211f"><meta name="apple-mobile-web-app-capable" content="yes"><title>一念神魔 · 首章 · 六境劫 | 掌中山海 · 0.7.0b M3.1</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#030710;overflow:hidden}canvas{width:min(100vw,177.77778vh);aspect-ratio:16/9;touch-action:none}
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a211f"><meta name="apple-mobile-web-app-capable" content="yes"><title>一念神魔 · 首章 · 六境劫 | 掌中山海 · 0.7.0b M3.2</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#030710;overflow:hidden}canvas{width:min(100vw,177.77778vh);aspect-ratio:16/9;touch-action:none}
 :root{color-scheme:dark;--g:#f3d296;--j:#acd9c7;--t:max(6px,env(safe-area-inset-top));--b:max(6px,env(safe-area-inset-bottom));--l:max(8px,env(safe-area-inset-left));--r:max(8px,env(safe-area-inset-right))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#061919;color:#fff1d3;font-family:"Songti SC","STSong","KaiTi",serif}
@@ -1103,7 +1103,7 @@ function display67(o,arts,st,p){
  const skip=heal>0?'保留 · 回血 '+Number(heal.toFixed(2)):'保留 · 气血已满'
  const cards=(swap?arts.map(id=>({id,grade:st.quality[id]})):o.choices).map(({id,grade,origin})=>{
    if(id<0)return {name:'固本培元',grade:'调息',desc:skip,detail:'保留当前功法',sect:-1}
-   const a=cat[id],m=DemoCombat.skill(st,id),known=arts.includes(id)
+   const a=cat[id],m=a.item?null:DemoCombat.skill(st,id),known=arts.includes(id)
    if(known){m.trait=actualTraitM3(id,p,m.rank,m.trait);m.future=actualTraitM3(id,p,m.rank+1,m.future)}
    const card={id,name:a.name,sect:a.sect,grade:a.item?'法宝':grades66[grade]}
    if(swap){
@@ -1217,7 +1217,7 @@ const traits=[
  ['汲取三敌','汲取四敌','汲取五敌','汲取六敌'],['残血引爆','血爆扩张','血爆再扩','血爆覆阵'],[],['血浪穿阵','血浪拓宽','血浪再拓','血海横扫'],[],
  ['双狼随行','疾咬加快','撕咬波及更远','狼群裂地'],['鹰击远敌','鹰击扩张','鹰击再扩','双翼齐落'],[],['三道裂爪','裂爪拓宽','裂爪再拓','五道裂爪'],[],
  ['金印震退','震域扩张','震域再扩','金印覆阵'],['四瓣追敌','五瓣追敌','六瓣追敌','七瓣追敌'],[],['八瓣华莲','十瓣华莲','十二瓣华莲','十六瓣华莲'],[],
- ['三魂追击','四魂追击','五魂追击','六魂追击'],['幽舟穿阵','魂路拓宽','魂路再拓','幽舟横渡'],[],['七魂合围','九魂合围','十一魂合围','十五魂合围']]
+ ['三魂追击','四魂追击','五魂追击','六魂追击'],['幽舟穿阵','魂路拓宽','魂路再拓','幽舟横渡'],[],['七魂合围','九魂合围','十一魂合围','十五魂合围'],[]]
 function skill(state,id){
  const rank=state.ranks?.[id]??0,uses=0
  return {rank,uses,grade:grades[state.quality?.[id]??0],title:ranks[rank],next:ranks[rank+1],trait:traits[id][rank],future:traits[id][rank+1],
