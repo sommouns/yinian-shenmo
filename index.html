@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a211f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="preload" as="image" href="art/cover-m1.webp"><title>一念神魔 · 首章 · 六境劫 | 掌中山海 · 0.7.0b M1</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#030710;overflow:hidden}canvas{width:min(100vw,177.77778vh);aspect-ratio:16/9;touch-action:none}
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a211f"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="preload" as="image" href="art/cover-m1.webp"><title>一念神魔 · 首章 · 六境劫 | 掌中山海 · 0.7.0b M2</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#030710;overflow:hidden}canvas{width:min(100vw,177.77778vh);aspect-ratio:16/9;touch-action:none}
 :root{color-scheme:dark;--g:#f3d296;--j:#acd9c7;--t:max(6px,env(safe-area-inset-top));--b:max(6px,env(safe-area-inset-bottom));--l:max(8px,env(safe-area-inset-left));--r:max(8px,env(safe-area-inset-right))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#061919;color:#fff1d3;font-family:"Songti SC","STSong","KaiTi",serif}
@@ -59,7 +59,36 @@ body.ascend>canvas{top:50%;transform:translateY(-50%)}
 #hint{font-weight:600}
 @media(orientation:portrait){#pad{padding-bottom:12px}#dial{background:#15342ece}#loadout{background:linear-gradient(90deg,transparent,#041d1d94,transparent)}}
 @media(max-height:440px) and (orientation:landscape){.home h1{font-size:45px}.home .eyebrow{font-size:12px}}
-#boot:not([hidden]){position:fixed;inset:0;display:grid;place-content:center;gap:16px;background:radial-gradient(ellipse,#193c37,#051717);font-size:19px}#boot[hidden]{display:none}</style><div role="status" id="live" style="position:absolute;clip-path:inset(100%)"></div><div id="boot" role="status" style="position:absolute;text-align:center;color:#ffdf9a;font:clamp(18px,2.5vw,36px) KaiTi,serif;letter-spacing:.13em">
+#boot:not([hidden]){position:fixed;inset:0;display:grid;place-content:center;gap:16px;background:radial-gradient(ellipse,#193c37,#051717);font-size:19px}#boot[hidden]{display:none}:root{--rail:clamp(140px,20vw,198px)}
+.card{isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 16%,var(--halo),transparent 74%),linear-gradient(150deg,var(--base),#081b1d 95%);box-shadow:inset 0 0 0 3px #03181799,inset 0 0 0 4px var(--edge)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background:repeating-radial-gradient(circle at 50% 0,transparent 0 14px,var(--edge) 15px,transparent 16px 24px);mask-image:linear-gradient(#000,transparent 77%)}
+.card[data-rank="0"]{--base:#453c32;--halo:#826649;--edge:#b7a17d66}
+.card[data-rank="1"]{--base:#0b4b44;--halo:#207960;--edge:#83e7c677}
+.card[data-rank="2"]{--base:#242754;--halo:#5959a2;--edge:#b8bfff80}
+.card[data-rank="3"]{--base:#6f3419;--halo:#bc7822;--edge:#ffdc87bb}
+.card[data-rank="-1"]{--base:#264743;--halo:#356157;--edge:#90c2b580}
+.card[data-rank="3"]::before{opacity:.56}
+.card:not([data-rank="-1"]) em{display:none}
+#quest{display:none;pointer-events:none}
+.playing #quest{display:grid;align-content:start;gap:8px;position:absolute;left:var(--l);top:var(--t);width:calc(var(--rail) - var(--l) - 7px);padding:12px 10px;color:#f7e9c9;background:linear-gradient(135deg,#193d36f5,#0b2221f5);border:1px solid #a58b53ab;outline:1px solid #bea37133;outline-offset:-5px;border-radius:5px;line-height:1.45}
+#quest b{font-size:14px;letter-spacing:.06em;color:var(--g)}
+#mission{font:14px/1.45 system-ui,sans-serif;white-space:pre-line}
+#quest small{font-size:12px;line-height:1.4}
+#progress{height:4px;background:#051614}
+#progress i{height:100%;display:block;background:linear-gradient(90deg,#598d79,#efd395)}
+#quest small:empty{display:none}
+@media(orientation:landscape){
+body.inFight>canvas{position:absolute;left:calc(var(--rail) + (100vw - var(--rail) - var(--r) - min(100vw - var(--rail) - var(--r),177.77778dvh))/2);width:min(calc(100vw - var(--rail) - var(--r)),177.77778dvh)}
+body.inFight{background:radial-gradient(ellipse at 0 25%,#132e29,#051515 55%)}
+#halt{top:var(--t)}
+}
+@media(orientation:portrait){
+.playing #quest{width:calc(100vw - var(--l) - var(--r) - 55px);gap:4px;padding:8px 12px;top:calc(var(--t) + 31px);grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+#quest b{font-size:12px}#mission{font-size:13px}#progress{grid-column:1/-1}#quest small{display:none}
+#task{display:none}body.inFight>canvas{top:calc(var(--t) + 114px)}
+#pad{top:calc(var(--t) + 118px + min(56.25vw,48.375dvh))}
+}
+@media(orientation:portrait) and (max-height:640px){#dial{display:none}}</style><div role="status" id="live" style="position:absolute;clip-path:inset(100%)"></div><div id="boot" role="status" style="position:absolute;text-align:center;color:#ffdf9a;font:clamp(18px,2.5vw,36px) KaiTi,serif;letter-spacing:.13em">
 <span>灵气汇聚中</span>
 <button hidden style="font:inherit;color:inherit;background:#15302e;border:1px solid;padding:.25em .6em" onclick="location.reload()">重新加载</button>
 </div><canvas tabindex="0" aria-label="一念神魔，拖动移动，点右上角暂停" width="1280" height="720"></canvas><script>const webAssets={"boss.png":"art/boss-02dca636d.webp","caster.png":"art/caster-813c28268.webp","charger.png":"art/charger-ca2bcfb09.webp","judge.png":"art/judge-7370fcf5e.webp","mantles.png":"art/mantles-94696c933.webp","relics.png":"art/relics-7298e9e49.webp","title.webp":"art/cover-m1.webp","wolf.png":"art/wolf-4aa56123a.webp","assets/break1.png":"art/assets-break1-abb411a33.webp","assets/break2.png":"art/assets-break2-0b4a23741.webp","assets/break3.png":"art/assets-break3-24b271423.webp","fauna/fauna.png":"art/fauna-fauna-08d245ae2.webp","field/coast0.webp":"art/field-coast0-1bfa7b475.webp","field/coast1.webp":"art/field-coast1-9c8dfc56b.webp","field/coast2.webp":"art/field-coast2-f2918c6d8.webp","field/coast3.webp":"art/field-coast3-b0c425109.webp","field/coast4.webp":"art/field-coast4-667a218f4.webp","field/coast5.webp":"art/field-coast5-2451e1e5a.webp","field/den.webp":"art/field-den-16d341518.webp","jindan/attack.png":"art/jindan-attack-c9f5a82c6.webp","jindan/hurt.png":"art/jindan-hurt-f29810de2.webp","jindan/idle.png":"art/jindan-idle-dc06cf2a8.webp","jindan/run.png":"art/jindan-run-7d8e390ce.webp","props/art.png":"art/props-art-82708510d.webp","props/wolf.png":"art/props-wolf-672abf7da.webp","qi/attack.png":"art/qi-attack-a60827812.webp","qi/hurt.png":"art/qi-hurt-4a311dd81.webp","qi/idle.png":"art/qi-idle-214029b55.webp","qi/run.png":"art/qi-run-cb9611bad.webp","yuanying/attack.png":"art/yuanying-attack-d9f19d032.webp","yuanying/hurt.png":"art/yuanying-hurt-b9fd362ae.webp","yuanying/idle.png":"art/yuanying-idle-d7a697cd6.webp","yuanying/run.png":"art/yuanying-run-68f158606.webp","zhuji/attack.png":"art/zhuji-attack-bd2643d02.webp","zhuji/hurt.png":"art/zhuji-hurt-177a237f8.webp","zhuji/idle.png":"art/zhuji-idle-c6130194c.webp","zhuji/run.png":"art/zhuji-run-8f757c548.webp"};
@@ -697,7 +726,7 @@ function enemyTurn(e,p,i,t,dt,range,chase,hurt,sound,vx=0,vy=0){
  }
 }
 
-function need(p){return p.level===1?18:14+p.level*7}
+function need(p){return [0,30,48,62,66,66,66,67,70,77][p.level]||14+p.level*7}
 
 
 ﻿const regionSect=[4,3,0,5,2,1]
@@ -803,7 +832,7 @@ function choose66(a,j){
   if(!art.item){s.quality[id]=card.grade;s.ranks[id]=known?s.ranks[id]+1:0}
   p.schools=[...new Set(arts66(p).map(x=>floor(x/5)))]
   Object.assign(p,alignment(p));a.form=p.path
-  title=(art.item?'法宝':grades66[card.grade])+' · '+art.name
+  title=(art.item?'法宝 · ':'')+art.name
   detail=known?DemoCombat.skill(s,id).title+' · '+DemoCombat.skill(s,id).trait:art.desc
  }
  a.notices.length=0
@@ -819,7 +848,7 @@ function sites(a){
  for(const o of a.loot){
    if(o.taken||o.kind==='deep'&&a.en.some(e=>e.trial))continue
    const q=a.areas[o.i]
-   points.push({...o,q,label:o.kind==='book'?'残卷 · 参悟':o.kind==='deep'?'古印 · 战使取天阶':'宝匣 · 寻宝'})
+   points.push({...o,q,label:o.kind==='book'?'残卷 · 参悟':o.kind==='deep'?'古印 · 挑战传承使':'宝匣 · 寻宝'})
  }
  for(const q of a.areas)if(!q.well||a.t>=q.well)points.push({...Island.site(q,2),s:regionSect[q.i],label:'灵泉',kind:'well',q})
  return points
@@ -853,7 +882,7 @@ function explore(a,site,msg,heal,sound,spawn){
  if(kind==='deep'){
    const e=spawn(false,true)
    if(!e)return
-   Object.assign(e,{trial:true,school:s,role:'charger'});msg('击败传承使 · 参悟天阶功法')
+   Object.assign(e,{trial:true,school:s,role:'charger'});msg('击败传承使 · 参悟秘法')
  }else if(kind==='box'){
    treasure68(a,msg)
  }else a.queue.push('book')
@@ -909,7 +938,7 @@ function stepFork68(a,msg,sound,spawn,o=marks68(a).find(m=>dist(m,a.p)<54)){
    if(!e)return
    Object.assign(e,{trial:true,fork68:q.i,school:regionSect[q.i],role:'charger'})
    q.fork68=4
-   msg('击败传承使 · 参悟天阶功法')
+   msg('击败传承使 · 参悟秘法')
    sound('warning')
  }else{
    q.fork68=o.n
@@ -1023,8 +1052,8 @@ function display67(o,arts,st,p){
    return {...card,desc:a.desc,detail:from+' · 入门 '+(100+12*grade)+'%'+(full?' · 择一遗忘':'')}
  })
  const next=o.choices[o.swap]
- const sub=swap?'换入 '+grades66[next.grade]+cat[next.id].name+' · 入门 '+(100+12*next.grade)+'% · '+cat[next.id].desc+'　选一门遗忘，失去原进境':
-   o.type==='start'?'择一门功法入山，遇敌自动出招  ·  品阶 天 ＞ 地 ＞ 玄 ＞ 黄':
+ const sub=swap?'换入 '+cat[next.id].name+' · 入门 '+(100+12*next.grade)+'% · '+cat[next.id].desc+'　选一门遗忘，失去原进境':
+   o.type==='start'?'轻点一门功法入山，遇敌自动出招':
    o.type==='level'?(o.choices.some(c=>arts.includes(c.id))?'同名强化':'新学入门')+' · 换技从入门开始'+(o.choices.some(c=>c.origin)?'　留传仅本次可选':full?'　探索残卷、古印可留传新技':''):
    '未学的最高品阶功法留一门，满槽升级时依次再现一次'
  return {cards,sub:sub+(swap||o.type==='start'?'':'　功法 '+arts.length+'/4 · 法宝 '+bag66(p).length+'/3'),skip}
@@ -2156,11 +2185,11 @@ function objective(q){
 function hud(){if(innerHeight>innerWidth)return;
  const {p,t,stage,i,time,boss}=g,q=g.areas[i]
  if(!q)return
- const mist=c.createLinearGradient(0,0,0,98);mist.addColorStop(0,'#0a1918dc');mist.addColorStop(1,'#0a191800');rect(0,0,1280,98,mist);line(565,44,715,44,'#ebd29791',1)
+ const mist=c.createLinearGradient(0,0,0,98);mist.addColorStop(0,'#0a1918dc');mist.addColorStop(1,'#0a191800');rect(0,0,1280,98,mist);
  const {X,Y}=camera(p),sx=p.x+640-X,sy=p.y+360-Y
  const overlaps=(l,t,r,b)=>sx+53>=l&&sx-53<=r&&sy+16>=t&&sy-94<=b
  c.save();if(overlaps(0,0,335,105))c.translate(0,overlaps(0,218,335,393)?405:218)
- const act=floor(i/2),info=objective(q)
+ const act=floor(i/2),info=''
  brush(17,57,288,96,'#0c2423',large?1:.87)
  seal('命',48,45)
  letter(levels[stage]+'  '+p.level+'层',73,34,19,gold,'left')
@@ -2174,13 +2203,7 @@ function hud(){if(innerHeight>innerWidth)return;
  c.restore()
 
  c.save()
- if(overlaps(354,0,926,167)){
-   c.translate(0,overlaps(354,258,926,433)?405:258)
-   brush(405,49,470,90,'#102422',.82)
- }
- letter('第'+'一二三'[act]+'幕  ·  '+chapter[act]+'   /   '+q.name,640,30,19,gold)
- letter(info,640,59,18)
- if(q.open)brush(502,78,276*(boss?boss.hp/boss.max:g.left/(waves[i][g.wave]||1)),5,boss?'#de5938':gold)
+ c.translate(0,-65)
  if(!g.revisit68&&(i>=4||i===1&&!q.open||boss)){
    let cue=boss?.strike&&t<boss.strike.fire?(i===1?'狼王锁向 · 侧移或折返':i===3?'狱主举袖 · 穿过魂火间隙':'劫龙锁向 · 侧移或折返'):
    i===5&&!q.side?'攻 · 内圈增伤 65%    守 · 外圈回血护体':i===5&&q.open?(q.side<0?(t<g.fury?'增伤中':'踏金印增伤'):'踏青印回血护体')+' · '+['东','东南','南','西南','西','西北','北','东北'][(Math.round(atan2(charge(q).y-p.y,charge(q).x-p.x)*4/PI)+8)%8]+'侧换印':
@@ -2196,7 +2219,7 @@ function hud(){if(innerHeight>innerWidth)return;
    const hints=marks.map(o=>{
      const b=Island.route(p,o,o.fight?'duel68':'seal68')
      const dir=['东','东南','南','西南','西','西北','北','东北'][(Math.round(atan2(b.y-p.y,b.x-p.x)*4/PI)+8)%8]
-     return (o.fight?'战使取天阶':'前往第 '+o.n+' 印取宝')+' · '+dir+Math.ceil(dist(p,o)/10)+'丈'
+     return (o.fight?'挑战传承使':'前往第 '+o.n+' 印取宝')+' · '+dir+Math.ceil(dist(p,o)/10)+'丈'
    })
    brush(335,101,610,34,'#0c2423',.91)
    letter((marks.length===2?'任选其一':'可选')+'   '+hints.join('    /    '),640,101,16,gold)
@@ -2314,8 +2337,8 @@ function drawSites(){
    for(const o of local)fireflies69(o)
    if(trial||clue&&dist(p,clue)<405){
      const paired=pair69(g,g.z.i),one=g.loot.some(o=>o.i===g.z.i&&o.taken&&o.kind!=='deep')
-     const text=trial?'传承使现身 · 击败可得天阶':
-       clue.kind==='deep'?'金萤引路 · 古印藏天阶':
+     const text=trial?'传承使现身 · 击败可得秘法':
+       clue.kind==='deep'?'金萤引路 · 古印藏秘法':
        (g.z.i>>1)!==(g.i>>1)?clue.label:
        one&&!paired?'循萤取'+(clue.kind==='box'?'宝匣':'残卷')+' · 首领增伤再加'+(resonance69(g)?5:10)+'%':'卷匣合鸣 · 首领增伤10%／两套15%'
      brush(cx+279,cy+232,344,36,'#112521',.9)
@@ -2999,7 +3022,7 @@ function overlay(){
    letter(a.name,x+46,y-9,19,gold,'left')
    letter(a.desc,x+46,y+13,16,white,'left')
  })
- letter('天 ＞ 地 ＞ 玄 ＞ 黄     升级选同名功法进境  ·  功法 '+arts66(p).length+'/4   法宝 '+bag66(p).length+'/3',481,521,15,'#cfdfc9','left')
+ letter('升级选同名功法进境  ·  功法 '+arts66(p).length+'/4   法宝 '+bag66(p).length+'/3',481,521,15,'#cfdfc9','left')
  line(64,547,1216,547,'#d3b87f99',1)
  if(paused){
    ;[[fast?'流畅':'高清','Q'],[muted?'静音':'有声','M'],[large?'大字':'标准字号','H']].forEach(([s,k],j)=>button(k+'  '+s,68+j*172,583,150,45,()=>shortcuts({code:'Key'+k})))
@@ -3095,7 +3118,7 @@ c.drawImage(cache.get(src)||src,f*256,0,256,256,-h/2,-h,h,h);c.restore()
 </script>
 
 <main id="touch"><img alt="" id="land"><div id="screen"></div>
-<div id="readout"><div><b id="realm"></b><small id="vital"></small></div><div id="task"></div></div>
+<aside id="quest"><b id="area"></b><div id="mission"></div><div id="progress"><i></i></div><small id="guide"></small></aside><div id="readout"><div><b id="realm"></b><small id="vital"></small></div><div id="task"></div></div>
 <button id="halt" aria-label="暂停">Ⅱ</button>
 <div id="pad"><div id="loadout"></div><div id="dial"><i></i></div><div id="hint">按住拖动 · 自动出招</div></div>
 <div id="stick"><i></i></div></main>
@@ -3161,13 +3184,13 @@ function cards(){
  const boxes=choiceRects(list.length)
  drawChoice(title,sub,list)
  list.forEach((a,i)=>{
- const b=btn('',()=>{if(g.offer===o&&!paused)decide66(i)});b.className='card'
+ const b=btn('',()=>{if(g.offer===o&&!paused)decide66(i)});b.className='card';b.dataset.rank=grades66.indexOf(a.grade)
  b.style.setProperty('--tone',({'天':'#ffcf72','地':'#adceff','玄':'#92dfc6'})[a.grade[0]]||'#d9bc94')
  const pic=document.createElement('canvas');pic.width=pic.height=180
  const box=boxes[i],s=cv.width/1280
  pic.getContext('2d').drawImage(cv,(box.x+box.w/2-84)*s,(box.y+15)*s,168*s,161*s,0,0,180,180)
  b.append(pic)
- for(const [tag,value] of [['em',a.grade],['b',a.name],['span',a.desc],['small',a.detail]]){let v=document.createElement(tag);v.textContent=value;b.append(v)}
+ for(const [tag,value] of [['em',a.grade],['b',a.name],['span',a.desc],['small',a.detail]]){if(tag==='em'&&grades66.includes(value))continue;let v=document.createElement(tag);v.textContent=value;b.append(v)}
  r.append(b)
  })
  d.append(row(btn('暂歇',pause),...(o.type==='start'?[]:[btn(swap?'返回重选':skip,()=>decide66(-1))])))
@@ -3189,7 +3212,7 @@ window.touchScene=function(){
  const key=[mode,subpage,fast,muted,g?.offer?.swap].join('|')
  if(key!==lastScene||offerRef!==g?.offer||stageRef!==g){
   release();buttons=[];focusIndex=-1;lastScene=key;offerRef=g?.offer;stageRef=g
-  root.classList.toggle('playing',mode==='play');document.body.classList.toggle('ascend',mode==='break')
+  root.classList.toggle('playing',mode==='play');document.body.classList.toggle('inFight',mode==='play');document.body.classList.toggle('ascend',mode==='break')
   panel.hidden=mode==='play'||mode==='break';panel.className=mode==='home'&&!subpage?'':'dark'
   bg.hidden=panel.hidden;if(!bg.hasAttribute('src')){bg.src=art.title.src;const mist=art.title.cloneNode();mist.alt='';mist.id='mist';el('pad').prepend(mist)}
   cv.style.visibility=panel.hidden?'visible':'hidden'
@@ -3198,10 +3221,18 @@ window.touchScene=function(){
   else if(!panel.hidden)result()
   else panel.replaceChildren()
  }
- if(mode==='play'&&innerHeight>innerWidth){
+ if(mode==='play'){
+ const q=g.areas[g.i],boss=g.boss,goalText=objective(q)
+ write('area','◆ '+zones[g.i]+' · '+(g.i+1)+'/6')
+ write('mission',goalText.trim().replace(/\s{2,}/g,' · '))
+ write('guide',boss?'闪避重击，寻找反击时机':q.open?'清除妖群，击破阵眼':quests[g.i])
+ const f=boss?boss.hp/boss.max:q.open?g.left/(waves[g.i][g.wave]||1):q.n/[3,6,2,2,3,6][g.i]
+ el('progress').firstChild.style.width=clip(f||0,0,1)*100+'%'
+}
+if(mode==='play'&&innerHeight>innerWidth){
   write('realm',levels[g.stage]+' '+g.p.level+'层')
   write('vital','气血 '+Math.ceil(g.p.hp)+' / '+g.p.max+'　斩妖 '+g.kills)
-  write('task',zones[g.i]+' · '+objective(g.areas[g.i]))
+  
   if(innerHeight>innerWidth){
    const info=DemoCombat.build(g.p).map(a=>a.name).join(' · ')
    write('loadout',info+'\n修为 '+g.xp+'/'+need(g.p)+'　护命 ×'+g.revives+'　'+clockText(g.t))
