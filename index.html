@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a211f"><meta name="apple-mobile-web-app-capable" content="yes"><title>一念神魔 · 首章 · 六境劫 | 掌中山海 · 0.7.0b M3</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#030710;overflow:hidden}canvas{width:min(100vw,177.77778vh);aspect-ratio:16/9;touch-action:none}
+<!doctype html><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a211f"><meta name="apple-mobile-web-app-capable" content="yes"><title>一念神魔 · 首章 · 六境劫 | 掌中山海 · 0.7.0b M3.1</title><style>*{margin:0}body{display:grid;place-items:center;height:100vh;background:#030710;overflow:hidden}canvas{width:min(100vw,177.77778vh);aspect-ratio:16/9;touch-action:none}
 :root{color-scheme:dark;--g:#f3d296;--j:#acd9c7;--t:max(6px,env(safe-area-inset-top));--b:max(6px,env(safe-area-inset-bottom));--l:max(8px,env(safe-area-inset-left));--r:max(8px,env(safe-area-inset-right))}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#061919;color:#fff1d3;font-family:"Songti SC","STSong","KaiTi",serif}
@@ -1221,7 +1221,7 @@ const traits=[
 function skill(state,id){
  const rank=state.ranks?.[id]??0,uses=0
  return {rank,uses,grade:grades[state.quality?.[id]??0],title:ranks[rank],next:ranks[rank+1],trait:traits[id][rank],future:traits[id][rank+1],
- mult:1+.12*(state.quality?.[id]??0)+rank*(.04+.02*(state.quality?.[id]??0))}
+ mult:1+.12*(state.quality?.[id]??0)+rank*(.08+.01*(state.quality?.[id]??0))}
 }
 function build(p){return p.learned.length?p.learned.map(id=>catalog[id]):[{name:'灵弹',sect:0,desc:'自动射向最近的敌人'}]}
 const {sin,cos,atan2,hypot,abs,min,max,PI}=Math
